@@ -1,10 +1,11 @@
-const fs = require('node:fs');
+const EventEmitter = require('node:events');
 
-// const files = fs.readdirSync('./');
-// console.log(files);
+const emitter = new EventEmitter();
 
-fs.readdir('./', function(err, files) {
-  if (err) console.log('Error', err);
+// Register a listener
+emitter.on('messageLogged', () => {
+  console.log('Listener called');
+})
 
-  else console.log('Result', files);
-});
+// Raise an event
+emitter.emit('messageLogged');
