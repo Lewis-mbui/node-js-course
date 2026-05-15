@@ -1,7 +1,5 @@
-const log = require('./logger');
+const path = require('path');
 
-function sayHello(name) {
-  console.log('Hello ' + name);
-}
+const pathObj = path.parse(__filename);
 
-log('message');
+console.log(pathObj);
