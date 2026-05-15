@@ -1,7 +1,7 @@
+const log = require('./logger');
+
 function sayHello(name) {
   console.log('Hello ' + name);
 }
 
-// sayHello('Lewis');
-// console.log(window);
-console.log(module);
+log('message');

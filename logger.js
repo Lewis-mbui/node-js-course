@@ -1,9 +1,8 @@
 var url = 'http://mylogger.io/log';
 
-function log() {
+function log(message) {
   // Send a HTTP request
   console.log(message);
 }
 
-// module.exports.endPoint = url;
-module.exports.log = log;
+module.exports = log;
