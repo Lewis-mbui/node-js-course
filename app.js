@@ -1,7 +1,10 @@
-const os = require('node:os');
+const fs = require('node:fs');
 
-const totalMemory = os.totalmem();
-const freeMemory = os.freemem();
+// const files = fs.readdirSync('./');
+// console.log(files);
 
-console.log(`Total Memory: ${totalMemory}`);
-console.log(`Free Memory: ${freeMemory}`);
+fs.readdir('./', function(err, files) {
+  if (err) console.log('Error', err);
+
+  else console.log('Result', files);
+});
