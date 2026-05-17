@@ -19,15 +19,9 @@ app.get('/api/courses', (req, res) => {
 })
 
 app.post('/api/courses', (req, res) => {
-  const schema = {
-    name: Joi.string().min(3).required()
-  }
-
-  const result = Joi.validate(req.body, schema);
-
-  if (result.error) {
-    // 400 BAD REQUEST
-    res.status(400).send(result.error.details[0].message);
+  const { error } = validateCourse(req.body)
+  if (error) {
+    res.status(400).send(error.details[0].message);
     return;
   }
 
@@ -38,6 +32,34 @@ app.post('/api/courses', (req, res) => {
   courses.push(course);
   res.send(course);
 })
+
+app.put('/api/courses/:id', (req, res) => {
+  // Look up the course
+  // If doesn't exist, return 404
+  const course = courses.find(c => c.id === parseInt(req.params.id));
+  if (!course) res.status(404).send('The course with the given ID was not found');
+
+  // Otherwise, validate
+  // If invalid, return 400 -> Bad REQUEST
+  const { error } = validateCourse(req.body)
+  if (error) {
+    res.status(400).send(error.details[0].message);
+    return;
+  }
+
+  // Update the course
+  // Return the updated course to the client
+  course.name = req.body.name;
+  res.send(course);
+})
+
+function validateCourse(course) {
+  const schema = {
+    name: Joi.string().min(3).required()
+  }
+
+  return Joi.validate(course, schema);
+}
 
 // /api/courses/1
 app.get('/api/courses/:id', (req, res) => {
