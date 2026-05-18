@@ -11,6 +11,8 @@
   "description": "",
   "dependencies": {
     "express": "^5.2.1",
-    "joi": "^13.1.0"
+    "helmet": "^8.1.0",
+    "joi": "^13.1.0",
+    "morgan": "^1.10.1"
   }
 }
