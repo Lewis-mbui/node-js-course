@@ -27,23 +27,11 @@ async function createCourse() {
 }
 
 async function getCourses() {
-  // or
-  // and
-
   const courses = await Course
-    // .find({author: 'Mosh', isPublished: true})
-
-    // find courses of authors whose name starts with 'Mosh...'
-    .find({author: /^Mosh/})
-
-    // find courses of authors whose name ends with '...Hamedani'
-    .find({author: /Hamedani$/i})
-
-    // Contains Mosh
-    .find({author: /.*Mosh.*/i})
+    .find({author: 'Mosh', isPublished: true})
     .limit(10)
     .sort({name: 1})
-    .select({name: 1, tags: 1});
+    .countDocuments();
 
   console.log(courses);
 }
