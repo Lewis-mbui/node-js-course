@@ -55,4 +55,10 @@ async function updateCourse(id) {
   console.log(result);
 }
 
-updateCourse('6a0da9e9c661743513f2e709');
+async function removeCourse(id) {
+  // const result = await Course.deleteOne({_id: id});
+  const course = await Course.findByIdAndDelete(id);
+  console.log(course);
+}
+
+removeCourse('6a0da9e9c661743513f2e709');
