@@ -41,4 +41,27 @@ async function getCourses() {
   console.log(courses);
 }
 
-getCourses();
+async function updateCourse(id) {
+  // Approach 1: Query first
+  // findById()
+  // Modify its properties
+  // save()
+  const course = await Course.findById(id);
+
+  if (!course) return;
+  course.isPublised = true;
+  course.author = 'Another Author';
+  // course.set({
+  //   isPublished: true,
+  //   author: 'Another Author'
+  // });
+ const result = await course.save();
+ console.log(result);
+
+  // Apporoach 2: Update first
+  // Update directly
+  // Optionally: get the updated document
+
+}
+
+updateCourse('6a0da9e9c661743513f2e709');
