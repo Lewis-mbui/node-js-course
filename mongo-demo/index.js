@@ -5,21 +5,41 @@ mongoose.connect('mongodb://127.0.0.1/playground')
   .catch(err => console.error('Could not connect to MongoDB...', err));
 
 const courseSchema =  new mongoose.Schema({
-  name: {type: String, required: true},
+  name: {
+    type: String, 
+    required: true,
+    minLength: 5,
+    maxLength: 255,
+  },
+  category: {
+    type: String,
+    required: true,
+    enum: ['web', 'mobile', 'network']
+  },
   author: String,
   tags: [String],
   date: {type: Date, default: Date.now },
-  isPublished: Boolean
+  isPublished: Boolean,
+  price: {
+    type: Number,
+    required: function() {
+      return this.isPublished;
+    },
+    min: 10,
+    max: 200
+  }
 })
 
 const Course = mongoose.model('Course', courseSchema);
 
 async function createCourse() {
   const course = new Course({
-    // name: 'Angular Course',
+    name: 'Angular Course',
+    category: '-',
     author: 'Mosh',
     tags: ['angular', 'frontend'],
-    isPublished: true
+    isPublished: true,
+    price: 15
   });
 
   try {
