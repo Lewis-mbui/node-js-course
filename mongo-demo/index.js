@@ -20,8 +20,9 @@ const courseSchema =  new mongoose.Schema({
   tags: {
     type: Array,
     validate: {
-      validator: function(v) {
-        return v && v.length > 0;
+      validator: async function(v) {
+        await new Promise(resolve => setTimeout(resolve, 4000))
+        return !!(v && v.length > 0);
       },
       message: 'A course should have at least one tag.'
     }
