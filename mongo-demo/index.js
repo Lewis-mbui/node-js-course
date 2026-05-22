@@ -14,7 +14,10 @@ const courseSchema =  new mongoose.Schema({
   category: {
     type: String,
     required: true,
-    enum: ['web', 'mobile', 'network']
+    enum: ['web', 'mobile', 'network'],
+    lowercase: true,
+    // uppercase: true,
+    trim: true
   },
   author: String,
   tags: {
@@ -35,7 +38,9 @@ const courseSchema =  new mongoose.Schema({
       return this.isPublished;
     },
     min: 10,
-    max: 200
+    max: 200,
+    get: v => Math.round(v),
+    set: v => Math.round(v)
   }
 })
 
@@ -44,11 +49,11 @@ const Course = mongoose.model('Course', courseSchema);
 async function createCourse() {
   const course = new Course({
     name: 'Angular Course',
-    category: '-',
+    category: 'Web',
     author: 'Mosh',
-    tags: null,
+    tags: ['frontend'],
     isPublished: true,
-    price: 15
+    price: 16.8
   });
 
   try {
@@ -69,13 +74,13 @@ async function getCourses() {
   const pageSize = 10;
 
   const courses = await Course
-    .find({author: 'Mosh', isPublished: true})
-    .skip((pageNumber - 1) * pageSize)
-    .limit(pageSize)
+    .find({_id: '6a1071d1b8ddd0bed8ceed83'})
+    // .skip((pageNumber - 1) * pageSize)
+    // .limit(pageSize)
     .sort({name: 1})
-    .countDocuments();
+    .select({names: 1, tags: 1, price: 1});
 
-  console.log(courses);
+  console.log(courses[0].price);
 }
 
 async function updateCourse(id) {
@@ -98,4 +103,4 @@ async function removeCourse(id) {
   console.log(course);
 }
 
-createCourse();
+getCourses();
