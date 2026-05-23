@@ -42,12 +42,14 @@ async function createCourse(name, author) {
 async function listCourses() { 
   const courses = await Course
     .find()
-    .select('name');
+    .populate('author', 'name -_id')
+    .populate('category', 'name -_id')
+    .select('name author');
   console.log(courses);
 }
 
 // createAuthor('Mosh', 'My bio', 'My Website');
 
-createCourse('Node Course', '6a11f10cff6332fc2fc2ea10')
+// createCourse('Node Course', '6a11f10cff6332fc2fc2ea10')
 
-// listCourses();
+listCourses();
