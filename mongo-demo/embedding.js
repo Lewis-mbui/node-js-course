@@ -17,16 +17,13 @@ const Author = mongoose.model('Author', authorSchema);
 
 const Course = mongoose.model('Course', new mongoose.Schema({
   name: String,
-  author: {
-    type: authorSchema,
-    required: true
-  }
+  authors: [authorSchema]
 }));
 
-async function createCourse(name, author) {
+async function createCourse(name, authors) {
   const course = new Course({
     name, 
-    author
+    authors
   }); 
   
   const result = await course.save();
@@ -38,30 +35,26 @@ async function listCourses() {
   console.log(courses);
 }
 
-// UPDATING A SUBDOCUMENT
-async function updateAuthor(courseId) {
+async function addAuthor(courseId, author) {
   const course = await Course.findById(courseId);
-  course.author.name = 'Mosh Hamedani';
+  course.authors.push(author);
   course.save();
 }
 
-// UPDATING A SUBDOCUMENT DIRECTLY IN DB
-async function updateAuthor(courseId) {
-  const course = await Course.updateOne({_id: courseId}, {
-    $set: {
-      'author.name': 'John Smith'
-    }
-  });
+async function removeAuthor(courseId, authorId) {
+  const course = await Course.findById(courseId);
+  const author = course.authors.id(authorId);
+  author.deleteOne();
+  course.save();
 }
 
-// REMOVING A SUBDOCUMENT
-async function updateAuthor(courseId) {
-  const course = await Course.updateOne({_id: courseId}, {
-    $unset: {
-      'author': ''
-    }
-  });
-}
+// createCourse('Node Course', [
+//   new Author({name: 'Mosh'}),
+//   new Author({name: 'John'})
+// ])
 
-updateAuthor('6a11fdf585b23ae0b9f140cd');
-// listCourses();
+// addAuthor('6a126b2e43d95a76bd4752dc', new Author({name: 'Amy'}));
+
+removeAuthor('6a126b2e43d95a76bd4752dc', '6a126bfc4b38a157123003c6');
+
+
